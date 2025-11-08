@@ -1,0 +1,37 @@
+#include <stdio.h>
+#define MAX_SIZE 10
+int main() {
+    int matrix[MAX_SIZE][MAX_SIZE];
+    int N, i, j;
+    int main_diag_sum = 0;
+    int anti_diag_sum = 0;
+  printf("Enter the order (size N) of the square matrix (max %d): ", MAX_SIZE);
+    scanf("%d", &N);
+ if (N <= 0 || N > MAX_SIZE) {
+        printf("Invalid matrix size. Exiting.\n");
+        return 1;
+    }
+   printf("\nEnter the elements of the %dx%d matrix:\n", N, N);
+    for (i = 0; i < N; i++) {
+        for (j = 0; j < N; j++) {
+            printf("Enter element [%d][%d]: ", i, j);
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+    for (i = 0; i < N; i++) {
+        for (j = 0; j < N; j++) {
+            if (i == j) {
+                main_diag_sum += matrix[i][j];
+            }
+            if (i + j == N - 1) {
+                anti_diag_sum += matrix[i][j];
+            }
+        }
+    }
+    printf("\n--- Diagonal Sums ---\n");
+    printf("Matrix Order (N): %d\n", N);
+    printf("Sum of the Main Diagonal: %d\n", main_diag_sum);
+    printf("Sum of the Anti-Diagonal: %d\n", anti_diag_sum);
+
+    return 0;
+}
